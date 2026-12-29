@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FlowTrace</title>
+<meta name="description" content="İşlem kayıtlarından süreç haritası çıkaran ve tıkanmaları gösteren tarayıcı uygulaması.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>FlowTrace</h1>
+  <p id="source"></p>
+  <div class="actions">
+    <button id="open" class="primary">Kendi dosyanı yükle</button>
+    <button id="orders" hidden>Gerçek siparişler</button>
+    <button id="returns">İade örneği</button>
+    <input id="file" type="file" accept=".csv,.txt,.xlsx,.zip" hidden>
+  </div>
+</header>
+<p id="error" role="alert" hidden></p>
+<main>
+  <section class="finding" aria-live="polite">
+    <h2 id="headline"></h2>
+    <p id="facts"></p>
+  </section>
+  <section class="film" aria-label="Süreç haritası">
+    <div class="player">
+      <button id="play" aria-label="Oynat">Oynat</button>
+      <span>Tarih</span><input id="seek" type="range" min="0" max="1000" value="0" aria-label="Zaman çizgisi">
+      <span id="clock"></span>
+      <label class="detail"><input id="rare" type="checkbox" role="switch"> Nadir durumları göster</label>
+    </div>
+    <div class="scroll"><div id="stage"><svg id="map" role="group"></svg><canvas id="dots" aria-hidden="true"></canvas></div></div>
+    <div class="legend"><span>Geçişin ortalama süresi: <b>kısa</b></span><i></i><b id="maxlabel"></b><span class="dotkey"><em></em> <span id="dotnote"></span></span><span>Kalınlık: geçiş sayısı</span></div>
+  </section>
+  <aside>
+    <section id="detail"></section>
+    <section><h3>En çok zaman nerede geçiyor?</h3><ol id="necks"></ol></section>
+    <section><h3>Kaç farklı yoldan gidilmiş?</h3><ol id="variants"></ol></section>
+  </aside>
+</main>
+<dialog id="mapper">
+  <div>
+    <h2>Hangi sütun ne anlatıyor?</h2>
+    <p>Tahminimizi kontrol et, yanlışsa değiştir.</p>
+    <label>İşlem numarası <select id="mcas"></select></label>
+    <label>Yapılan adım <select id="mact"></select></label>
+    <label>Tarih ve saat <select id="mtime"></select></label>
+    <label id="mergerow" class="check"><input id="merge" type="checkbox"> Art arda gelen aynı adımları tek adım say</label>
+    <p id="mapinfo"></p>
+    <div class="actions"><button type="button" id="mapcancel">Vazgeç</button><button type="button" id="mapok" class="primary">Haritayı çiz</button></div>
+  </div>
+</dialog>
+<div id="drop" hidden>Dosyayı buraya bırak</div>
+<script src="vendor/dagre.min.js"></script>
+<script src="js/core.js"></script>
+<script src="data/olist.js"></script>
+<script src="data/iade.js"></script>
+<script src="js/samples.js"></script>
+<script src="js/xlsx.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
